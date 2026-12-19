@@ -1,0 +1,33 @@
+image: gcc
+
+###################################################################################
+# Linux build
+build-linux:
+  stage: build
+  tags:
+    - build_server, linux
+  script:
+    - mkdir build
+    - cd build
+    - cmake -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=../bin_linux -DCMAKE_BUILD_TYPE=Release ../
+    - cmake --build . -- -j24
+  #artifacts:
+  #  paths:
+  #   - bin_linux
+
+###################################################################################
+# Mingw build
+build-mingw:
+  stage: build
+  tags:
+    - build_server, mingw
+  script:
+    - mkdir build
+    - cd build
+    - cmake -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=../bin_mingw -DCMAKE_TOOLCHAIN_FILE=../cmake/mingw-w64-x86_64.cmake -DCMAKE_BUILD_TYPE=Release ../
+    - cmake --build . -- -j24   
+  #artifacts:
+  #  paths:
+  #   - bin_mingw
+  
+
